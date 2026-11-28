@@ -19,6 +19,9 @@
 			"pvcExamples\\err\\": "example/"
 		}
 	},
+	"scripts": {
+		"phpstan": "phpstan analyse"
+	},
 	"minimum-stability": "dev",
 	"require": {
 		"pvc/interfaces": "*",
