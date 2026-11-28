@@ -2,19 +2,17 @@
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          colors="true"
          bootstrap="vendor/autoload.php"
-         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.5/phpunit.xsd"
-         displayDetailsOnPhpunitDeprecations="true">
-
-    <source>
-        <include>
-            <directory>src*</directory>
-        </include>
-
-    </source>
-
-    <testsuites>
-        <testsuite name="unit_tests">
-            <directory>tests/unit_tests*</directory>
-        </testsuite>
-    </testsuites>
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/12.5/phpunit.xsd"
+         displayDetailsOnPhpunitDeprecations="true"
+         displayDetailsOnPhpunitNotices="true">
+  <source>
+    <include>
+      <directory>src*</directory>
+    </include>
+  </source>
+  <testsuites>
+    <testsuite name="unit_tests">
+      <directory>tests/unit_tests*</directory>
+    </testsuite>
+  </testsuites>
 </phpunit>

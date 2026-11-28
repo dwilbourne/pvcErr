@@ -42,12 +42,16 @@ class ErrorHandlerTest extends TestCase
     public function setUp(): void
     {
         $this->handler = new ErrorHandler();
+        set_error_handler($this->handler->handle(...));
+    }
+
+    public function tearDown(): void
+    {
+        restore_error_handler();
     }
 
     /**
      * @return void
-     * E_STRICT is deprecated as of PHP 8.4.
-     * TODO: remove E_STRICT when it is removed from the language
      */
     public function testFriendlyErrorTypeReturnsString(): void
     {
@@ -119,7 +123,6 @@ class ErrorHandlerTest extends TestCase
         $errstr = 'some error string';
         $errno = E_USER_ERROR;
 
-        set_error_handler($this->handler->handle(...));
         self::expectException(ErrorException::class);
         trigger_error($errstr, $errno);
     }

@@ -28,7 +28,7 @@ class ExceptionTest extends TestCase
 
     public function setUp(): void
     {
-        $this->xCode = $this->createMock(XCodeInterface::class);
+        $this->xCode = $this->createStub(XCodeInterface::class);
     }
 
     public function testConstructorWithEmptyContext(): void

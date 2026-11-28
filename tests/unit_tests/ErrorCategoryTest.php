@@ -104,7 +104,12 @@ class ErrorCategoryTest extends TestCase
     #[DataProvider('categoryDataProvider')]
     public function testHttpStatusCode(
         ErrorCategory $category,
-        int $expectedStatus
+        int $expectedStatus,
+        string $logLevel,
+        bool $safe,
+        bool $retryable,
+        string $slug,
+        RetryPolicy $retryPolicy
     ): void {
         $this->assertEquals($expectedStatus, $category->httpStatusCode());
     }
@@ -112,8 +117,12 @@ class ErrorCategoryTest extends TestCase
     #[DataProvider('categoryDataProvider')]
     public function testLogLevel(
         ErrorCategory $category,
-        int $unused,
-        string $expectedLogLevel
+        int $status,
+        string $expectedLogLevel,
+        bool $safe,
+        bool $retryable,
+        string $slug,
+        RetryPolicy $retryPolicy
     ): void {
         $this->assertEquals($expectedLogLevel, $category->logLevel());
     }
@@ -121,7 +130,12 @@ class ErrorCategoryTest extends TestCase
     #[DataProvider('categoryDataProvider')]
     public function testIsClientError(
         ErrorCategory $category,
-        int $status
+        int $status,
+        string $logLevel,
+        bool $safe,
+        bool $retryable,
+        string $slug,
+        RetryPolicy $retryPolicy
     ): void {
         $this->assertEquals($status < 500, $category->isClientError());
     }
@@ -131,7 +145,10 @@ class ErrorCategoryTest extends TestCase
         ErrorCategory $category,
         int $status,
         string $logLevel,
-        bool $expectedSafe
+        bool $expectedSafe,
+        bool $retryable,
+        string $slug,
+        RetryPolicy $retryPolicy
     ): void {
         $this->assertEquals($expectedSafe, $category->isSafeToExposeMessage());
     }
@@ -142,7 +159,9 @@ class ErrorCategoryTest extends TestCase
         int $status,
         string $logLevel,
         bool $safe,
-        bool $expectedRetryable
+        bool $expectedRetryable,
+        string $slug,
+        RetryPolicy $retryPolicy
     ): void {
         $this->assertEquals($expectedRetryable, $category->isRetryable());
     }
@@ -154,7 +173,8 @@ class ErrorCategoryTest extends TestCase
         string $logLevel,
         bool $safe,
         bool $retryable,
-        string $expectedSlug
+        string $expectedSlug,
+        RetryPolicy $retryPolicy
     ): void {
         $this->assertEquals($expectedSlug, $category->slug());
     }
